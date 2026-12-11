@@ -1,0 +1,6 @@
+northstar-library.sqlite
+northstar-library.sqlite-shm
+northstar-library.sqlite-wal
+node_modules/
+
+server.js.backup

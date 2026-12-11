@@ -1,0 +1,16 @@
+
+{
+  "name": "northstar-library",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Northstar School Library Membership and Borrowing System",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

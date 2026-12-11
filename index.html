@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Northstar Library student membership and librarian management portal.">
+  <title>Northstar Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-backdrop"></div>
+    <header class="auth-topbar">
+      <a href="/" class="brand brand-light">
+        <span class="brand-mark">N</span>
+        <span class="brand-words"><strong>NORTHSTAR</strong><small>LIBRARY</small></span>
+      </a>
+      <div class="auth-topbar-actions">
+        <span class="topbar-caption">A PLACE TO DISCOVER</span>
+        <button class="theme-toggle" data-theme-toggle type="button">
+          <span class="theme-icon">☾</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="auth-layout">
+      <section class="auth-story">
+        <p class="eyebrow light-eyebrow">YOUR SCHOOL LIBRARY EXPERIENCE</p>
+        <h1>Every book opens<br><em>a new world.</em></h1>
+        <p class="auth-story-copy">
+          Discover stories, explore knowledge, and make every library visit meaningful.
+        </p>
+        <div class="story-rule"><span></span> READ · DISCOVER · GROW</div>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-card-heading">
+          <p class="eyebrow">NORTHSTAR LIBRARY PORTAL</p>
+          <h2 id="auth-heading">Welcome back</h2>
+          <p id="auth-subheading">Choose your portal and sign in.</p>
+        </div>
+
+        <div class="portal-picker" role="group" aria-label="Choose portal">
+          <button type="button" class="portal-choice active" data-portal="student">
+            <span class="portal-choice-icon">♙</span>
+            <span><strong>Student</strong><small>My library account</small></span>
+          </button>
+          <button type="button" class="portal-choice" data-portal="librarian">
+            <span class="portal-choice-icon">▤</span>
+            <span><strong>Librarian</strong><small>Library management</small></span>
+          </button>
+        </div>
+
+        <div class="auth-tabs" id="student-auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">Sign up</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" name="email" autocomplete="username"
+            placeholder="you@example.com" maxlength="254" required>
+
+          <label for="login-password">Password</label>
+          <div class="password-field">
+            <input id="login-password" type="password" name="password"
+              autocomplete="current-password" placeholder="Enter your password"
+              minlength="8" required>
+            <button type="button" class="password-toggle"
+              data-password-toggle="login-password"
+              aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            <span id="login-submit-label">Sign in</span><span>→</span>
+          </button>
+
+          <p class="auth-switch" id="student-signup-prompt">
+            New to Northstar?
+            <button type="button" data-switch-auth="signup">Create an account</button>
+          </p>
+
+          <p class="auth-privacy hidden" id="librarian-login-note">
+            Librarian access is restricted to authorized library staff.
+          </p>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden">
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" name="fullName" type="text" autocomplete="name"
+            placeholder="Enter your full name" minlength="2" maxlength="80" required>
+
+          <label for="signup-grade">Grade / section</label>
+          <input id="signup-grade" name="gradeSection" type="text"
+            placeholder="e.g. Grade 10 - Rizal" minlength="2" maxlength="50" required>
+
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email"
+            placeholder="you@example.com" maxlength="254" required>
+
+          <label for="signup-password">Create password</label>
+          <div class="password-field">
+            <input id="signup-password" name="password" type="password"
+              autocomplete="new-password" placeholder="At least 8 characters"
+              minlength="8" maxlength="128" required>
+            <button type="button" class="password-toggle"
+              data-password-toggle="signup-password"
+              aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+
+          <label for="signup-confirm">Confirm password</label>
+          <div class="password-field">
+            <input id="signup-confirm" name="confirmPassword" type="password"
+              autocomplete="new-password" placeholder="Enter your password again"
+              minlength="8" maxlength="128" required>
+            <button type="button" class="password-toggle"
+              data-password-toggle="signup-confirm"
+              aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            <span>Create account</span><span>→</span>
+          </button>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" data-switch-auth="login">Sign in</button>
+          </p>
+
+          <p class="auth-privacy">
+            This is a school project prototype. Please use fictional information when testing.
+          </p>
+        </form>
+
+        <div id="auth-message" class="form-message hidden"
+          role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      NORTHSTAR LIBRARY <span>·</span> YOUR SCHOOL READING SPACE
+    </footer>
+  </section>
+
+  <div id="main-app" class="app-shell hidden">
+    <aside class="sidebar">
+      <a href="#overview" class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-words"><strong>NORTHSTAR</strong><small>LIBRARY</small></span>
+      </a>
+
+      <p class="side-section-label" id="side-section-label">YOUR LIBRARY</p>
+
+      <nav class="main-nav" id="student-nav">
+        <button type="button" class="nav-link active" data-page="overview">
+          <span class="nav-symbol">⌂</span>Overview
+        </button>
+        <button type="button" class="nav-link" data-page="books">
+          <span class="nav-symbol">▤</span>Explore books
+        </button>
+        <button type="button" class="nav-link" data-page="loans">
+          <span class="nav-symbol">↗</span>My borrowing
+        </button>
+        <button type="button" class="nav-link" data-page="account">
+          <span class="nav-symbol">♙</span>My membership
+        </button>
+      </nav>
+
+      <nav class="main-nav hidden" id="librarian-nav">
+        <button type="button" class="nav-link active" data-page="lib-overview">
+          <span class="nav-symbol">⌂</span>Overview
+        </button>
+        <button type="button" class="nav-link" data-page="members">
+          <span class="nav-symbol">♙</span>Members
+        </button>
+        <button type="button" class="nav-link" data-page="inventory">
+          <span class="nav-symbol">▤</span>Book inventory
+        </button>
+        <button type="button" class="nav-link" data-page="circulation">
+          <span class="nav-symbol">↗</span>Borrow & return
+        </button>
+        <button type="button" class="nav-link" data-page="verification">
+          <span class="nav-symbol">✓</span>ID verification
+        </button>
+        <button type="button" class="nav-link" data-page="cipher">
+          <span class="nav-symbol">⌘</span>Cipher lab
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-star">✦</span>
+          <strong id="sidebar-note-title">A little reading<br>goes a long way.</strong>
+          <p id="sidebar-note-copy">
+            Find your next favorite story and enjoy your time in the library.
+          </p>
+        </div>
+        <button id="logout-button" class="logout-button" type="button">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">NORTHSTAR LIBRARY PORTAL</p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle app-theme-toggle" data-theme-toggle type="button">
+            <span class="theme-icon">☾</span>
+            <span class="theme-label">Dark</span>
+          </button>
+          <div class="topbar-user">
+            <div class="topbar-user-copy">
+              <strong id="header-user-name">Student</strong>
+              <small id="header-user-role">Library member</small>
+            </div>
+            <div class="avatar" id="header-avatar">S</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- STUDENT PAGES -->
+
+      <section id="page-overview" class="page active">
+        <div class="welcome-banner">
+          <div class="welcome-banner-copy">
+            <p class="eyebrow light-eyebrow">YOUR READING SPACE</p>
+            <h2>Good day, <span id="welcome-name">reader</span>.</h2>
+            <p>
+              Your library is ready when you are. Discover a book or check your current borrowings.
+            </p>
+            <button class="light-button" data-go="books" type="button">
+              Browse the collection →
+            </button>
+          </div>
+          <div class="banner-decoration">✳</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon sage">▤</span>
+            <span class="stat-label">Book titles</span>
+            <strong id="stat-titles">—</strong>
+            <small>In the collection</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon sand">▣</span>
+            <span class="stat-label">Available copies</span>
+            <strong id="stat-available">—</strong>
+            <small>Ready to borrow</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue">↗</span>
+            <span class="stat-label">My active loans</span>
+            <strong id="stat-loans">—</strong>
+            <small>Currently borrowed</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK UP SOMETHING NEW</p>
+            <h2>Explore the collection</h2>
+          </div>
+          <button class="quiet-link" type="button" data-go="books">View all →</button>
+        </div>
+
+        <div id="featured-books" class="book-grid"></div>
+
+        <section class="recent-panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">YOUR ACTIVITY</p>
+              <h2>Recently borrowed</h2>
+            </div>
+            <button class="quiet-link" type="button" data-go="loans">View records →</button>
+          </div>
+          <div id="recent-loans"></div>
+        </section>
+      </section>
+
+      <section id="page-books" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">THE LIBRARY COLLECTION</p>
+          <h2>Find your next read.</h2>
+          <p>Discover books available in your school library.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-field">
+            <span>⌕</span>
+            <input id="book-search" type="search"
+              placeholder="Search title or author" aria-label="Search books">
+          </div>
+          <select id="category-filter" aria-label="Filter book category">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div id="all-books" class="book-grid catalog-grid"></div>
+        <div id="book-empty" class="empty-state hidden">No books match your search.</div>
+      </section>
+
+      <section id="page-loans" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">YOUR READING ACTIVITY</p>
+          <h2>My borrowing</h2>
+          <p>View the books you have borrowed and their due dates.</p>
+        </div>
+
+        <div id="my-loans" class="loan-list"></div>
+
+        <div id="loans-empty" class="empty-state hidden">
+          <span>▤</span>
+          <strong>No borrowed books yet.</strong>
+          <p>Browse the collection and borrow your first book.</p>
+          <button class="primary-button" type="button" data-go="books">Explore books</button>
+        </div>
+      </section>
+
+      <section id="page-account" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">YOUR LIBRARY PROFILE</p>
+          <h2>My membership</h2>
+          <p>View your personal account and library card.</p>
+        </div>
+
+        <div class="account-layout">
+          <article class="membership-card">
+            <div class="membership-card-top">
+              <span>NORTHSTAR LIBRARY</span>
+              <span class="membership-chip">MEMBER</span>
+            </div>
+            <div class="membership-emblem">N</div>
+            <div class="membership-name" id="card-member-name">Student Name</div>
+            <div class="membership-grade" id="card-member-grade">Grade / Section</div>
+            <div class="membership-card-bottom">
+              <div>
+                <small>MEMBERSHIP NUMBER</small>
+                <strong id="card-member-id">LIB-0000-0000-0</strong>
+              </div>
+              <span class="card-spark">✳</span>
+            </div>
+          </article>
+
+          <article class="account-details">
+            <p class="eyebrow">ACCOUNT DETAILS</p>
+            <div class="detail-row"><span>Full name</span><strong id="profile-name">—</strong></div>
+            <div class="detail-row"><span>Email address</span><strong id="profile-email">—</strong></div>
+            <div class="detail-row"><span>Grade / section</span><strong id="profile-grade">—</strong></div>
+            <div class="detail-row"><span>Member since</span><strong id="profile-since">—</strong></div>
+            <div class="account-note">
+              Your membership ID is assigned automatically when you create your account.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LIBRARIAN PAGES -->
+
+      <section id="page-lib-overview" class="page">
+        <div class="welcome-banner">
+          <div class="welcome-banner-copy">
+            <p class="eyebrow light-eyebrow">LIBRARY OPERATIONS</p>
+            <h2>Welcome, <span id="librarian-welcome">Librarian</span>.</h2>
+            <p>
+              Manage your school collection, student memberships, and book circulation from one place.
+            </p>
+            <button class="light-button" data-go="circulation" type="button">
+              Record a borrowing →
+            </button>
+          </div>
+          <div class="banner-decoration">✳</div>
+        </div>
+
+        <div class="stats-grid admin-stats">
+          <article class="stat-card">
+            <span class="stat-icon sage">♙</span>
+            <span class="stat-label">Student members</span>
+            <strong id="lib-stat-members">—</strong>
+            <small>Registered students</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon sand">▤</span>
+            <span class="stat-label">Book titles</span>
+            <strong id="lib-stat-titles">—</strong>
+            <small>In the collection</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue">▣</span>
+            <span class="stat-label">Total copies</span>
+            <strong id="lib-stat-copies">—</strong>
+            <small>Across all titles</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon sage">✓</span>
+            <span class="stat-label">Available copies</span>
+            <strong id="lib-stat-available">—</strong>
+            <small>Ready to borrow</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon sand">↗</span>
+            <span class="stat-label">Active loans</span>
+            <strong id="lib-stat-active">—</strong>
+            <small>Not yet returned</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue">!</span>
+            <span class="stat-label">Overdue</span>
+            <strong id="lib-stat-overdue">—</strong>
+            <small>Past due date</small>
+          </article>
+        </div>
+
+        <section class="recent-panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">LATEST ACTIVITY</p>
+              <h2>Recent transactions</h2>
+            </div>
+            <button class="quiet-link" type="button" data-go="circulation">
+              Manage circulation →
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Student</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th></tr>
+              </thead>
+              <tbody id="lib-recent-loans"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-members" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">STUDENT RECORDS</p>
+          <h2>Member management</h2>
+          <p>Register students and review their automatically assigned membership IDs.</p>
+        </div>
+
+        <div class="admin-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEW MEMBERSHIP</p><h2>Register a student</h2></div>
+          </div>
+          <form id="member-form" class="admin-form">
+            <label>Full name
+              <input id="member-name" required minlength="2" maxlength="80" placeholder="Student full name">
+            </label>
+            <label>Grade / section
+              <input id="member-grade" required minlength="2" maxlength="50" placeholder="Grade 10 - Rizal">
+            </label>
+            <button class="primary-button" type="submit">Register member</button>
+          </form>
+          <p id="member-form-message" class="inline-message hidden"></p>
+        </div>
+
+        <div class="section-heading admin-section-heading">
+          <div><p class="eyebrow">MEMBERSHIP DIRECTORY</p><h2>Registered students</h2></div>
+          <input id="member-search" class="table-search" type="search" placeholder="Search members">
+        </div>
+
+        <div class="admin-panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Grade / section</th><th>Membership ID</th><th>Email</th><th>Active loans</th></tr>
+            </thead>
+            <tbody id="members-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-inventory" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">COLLECTION ADMINISTRATION</p>
+          <h2>Book inventory</h2>
+          <p>Add new titles and update the number of copies held by the library.</p>
+        </div>
+
+        <div class="admin-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">ADD TO COLLECTION</p><h2>Add a book</h2></div>
+          </div>
+          <form id="book-form" class="admin-form">
+            <label>Book title
+              <input id="new-book-title" required maxlength="160" placeholder="Book title">
+            </label>
+            <label>Author
+              <input id="new-book-author" required maxlength="120" placeholder="Author">
+            </label>
+            <label>Category
+              <input id="new-book-category" required maxlength="80" placeholder="e.g. Fiction">
+            </label>
+            <label>Copies
+              <input id="new-book-copies" type="number" min="0" max="10000" step="1" value="1" required>
+            </label>
+            <button class="primary-button" type="submit">Add book</button>
+          </form>
+        </div>
+
+        <div class="section-heading admin-section-heading">
+          <div><p class="eyebrow">CURRENT COLLECTION</p><h2>Inventory records</h2></div>
+          <input id="inventory-search" class="table-search" type="search" placeholder="Search books">
+        </div>
+
+        <div class="admin-panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>Category</th><th>Total copies</th><th>Available</th><th>Action</th></tr>
+            </thead>
+            <tbody id="inventory-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-circulation" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">LIBRARY CIRCULATION</p>
+          <h2>Borrowing & returns</h2>
+          <p>Record book loans for registered members and process returns.</p>
+        </div>
+
+        <div class="admin-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEW TRANSACTION</p><h2>Record a book borrowing</h2></div>
+          </div>
+          <form id="librarian-loan-form" class="admin-form">
+            <label>Student membership ID
+              <input id="loan-member-id" required placeholder="LIB-2026-0001-1">
+            </label>
+            <label>Book
+              <select id="loan-book-id" required><option value="">Choose a book</option></select>
+            </label>
+            <button class="primary-button" type="submit">Record borrowing</button>
+          </form>
+          <p class="form-hint">
+            The borrowing period is 14 days. The member ID is checked before the transaction is saved.
+          </p>
+        </div>
+
+        <div class="section-heading admin-section-heading">
+          <div><p class="eyebrow">ALL TRANSACTIONS</p><h2>Borrowing records</h2></div>
+          <input id="loan-search" class="table-search" type="search" placeholder="Search student or book">
+        </div>
+
+        <div class="admin-panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Membership ID</th><th>Book</th><th>Borrowed</th><th>Due date</th><th>Status / action</th></tr>
+            </thead>
+            <tbody id="librarian-loans-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-verification" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">MODULAR ARITHMETIC · MODULO 10</p>
+          <h2>Membership ID verification</h2>
+          <p>Check the format, check digit, and registration record for a student membership ID.</p>
+        </div>
+
+        <div class="admin-panel tool-panel">
+          <form id="verify-form" class="tool-form">
+            <label for="verify-id">Membership ID</label>
+            <input id="verify-id" required placeholder="LIB-2026-0001-1">
+            <button class="primary-button" type="submit">Verify ID</button>
+          </form>
+          <div id="verify-result" class="result-panel hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="module-note">
+          <strong>Check digit rule</strong>
+          <p>Add the digits in the year and serial number, then calculate the remainder after division by 10.</p>
+          <code>C = (sum of digits) mod 10</code>
+        </div>
+      </section>
+
+      <section id="page-cipher" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">CRYPTOGRAPHY · MODULO 26</p>
+          <h2>Caesar cipher lab</h2>
+          <p>Demonstrate encryption and decryption with a shift key.</p>
+        </div>
+
+        <div class="admin-panel tool-panel">
+          <form id="cipher-form" class="tool-form cipher-form">
+            <label for="cipher-input">Message
+              <input id="cipher-input" maxlength="300" placeholder="Enter a message" required>
+            </label>
+            <label for="cipher-mode">Operation
+              <select id="cipher-mode">
+                <option value="encrypt">Encrypt</option>
+                <option value="decrypt">Decrypt</option>
+              </select>
+            </label>
+            <label for="cipher-shift">Shift key
+              <input id="cipher-shift" type="number" min="0" max="25" value="3" required>
+            </label>
+            <button class="primary-button" type="submit">Run cipher</button>
+          </form>
+          <div id="cipher-result" class="result-panel hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="module-note">
+          <strong>Caesar cipher formulas</strong>
+          <p>Encryption shifts letters forward; decryption shifts letters backward. The alphabet wraps around using modulo 26.</p>
+          <code>E(x) = (x + k) mod 26</code><br>
+          <code>D(x) = (x - k) mod 26</code>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        NORTHSTAR LIBRARY <span>·</span> YOUR SCHOOL READING SPACE
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
